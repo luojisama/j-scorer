@@ -12,8 +12,8 @@ Rails.application.routes.draw do
   get 'sample' => 'stats#sample'
   get 'shared/:user' => 'stats#shared', as: :shared
 
-  # A period in a topic name is part of the name, not a format separator.
-  constraints(topic: %r{[^/]+}) do
+  # Keep periods in topic names and allow slashes before Rails escapes them in links.
+  constraints(topic: /.+/) do
     get 'stats/topic/:topic' => 'stats#topic', as: :topic
     get 'sample/topic/:topic' => 'stats#sample_topic', as: :sample_topic
     get 'shared/:user/topic/:topic' => 'stats#shared_topic', as: :shared_topic

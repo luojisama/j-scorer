@@ -5,7 +5,7 @@ class UsersStatsTest < ActionDispatch::IntegrationTest
     @user = users(:dave)
   end
 
-  ['St. Louis', 'U.S. History', 'General'].each do |name|
+  ['St. Louis', 'U.S. History', 'AC/DC', 'General'].each do |name|
     test "personal, sample and shared stats links preserve the topic #{name}" do
       previous_sample = ENV['SAMPLE_USER']
       ENV['SAMPLE_USER'] = @user.id.to_s
